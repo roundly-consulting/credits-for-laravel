@@ -1,0 +1,407 @@
+{
+    "credits": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": true
+            },
+            {
+                "name": "creditable_type",
+                "type": "varchar",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "creditable_id",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "bucket",
+                "type": "varchar",
+                "nullable": false,
+                "default": "'default'",
+                "auto_increment": false
+            },
+            {
+                "name": "amount",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "description",
+                "type": "varchar",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "meta",
+                "type": "text",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "created_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "updated_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "deleted_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            }
+        ],
+        "indexes": [
+            {
+                "name": "credits_bucket_index",
+                "columns": [
+                    "bucket"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "credits_creditable_type_creditable_id_bucket_index",
+                "columns": [
+                    "creditable_type",
+                    "creditable_id",
+                    "bucket"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "credits_creditable_type_creditable_id_index",
+                "columns": [
+                    "creditable_type",
+                    "creditable_id"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "primary",
+                "columns": [
+                    "id"
+                ],
+                "unique": true,
+                "primary": true
+            }
+        ],
+        "foreign_keys": []
+    },
+    "credit_locks": {
+        "columns": [
+            {
+                "name": "creditable_type",
+                "type": "varchar",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "creditable_id",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "version",
+                "type": "integer",
+                "nullable": false,
+                "default": "'0'",
+                "auto_increment": false
+            }
+        ],
+        "indexes": [
+            {
+                "name": "credit_locks_creditable_type_creditable_id_index",
+                "columns": [
+                    "creditable_type",
+                    "creditable_id"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "sqlite_autoindex_credit_locks_1",
+                "columns": [
+                    "creditable_type",
+                    "creditable_id"
+                ],
+                "unique": true,
+                "primary": true
+            }
+        ],
+        "foreign_keys": []
+    },
+    "credit_holds": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": true
+            },
+            {
+                "name": "creditable_type",
+                "type": "varchar",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "creditable_id",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "bucket",
+                "type": "varchar",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "amount",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "status",
+                "type": "varchar",
+                "nullable": false,
+                "default": "'held'",
+                "auto_increment": false
+            },
+            {
+                "name": "captured_amount",
+                "type": "integer",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "credit_id",
+                "type": "integer",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "description",
+                "type": "varchar",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "meta",
+                "type": "text",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "expires_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "resolved_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "created_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "updated_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "deleted_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "origin_hold_id",
+                "type": "integer",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "chain_depth",
+                "type": "integer",
+                "nullable": false,
+                "default": "'0'",
+                "auto_increment": false
+            }
+        ],
+        "indexes": [
+            {
+                "name": "credit_holds_creditable_type_creditable_id_bucket_status_index",
+                "columns": [
+                    "creditable_type",
+                    "creditable_id",
+                    "bucket",
+                    "status"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "credit_holds_creditable_type_creditable_id_index",
+                "columns": [
+                    "creditable_type",
+                    "creditable_id"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "credit_holds_origin_hold_id_index",
+                "columns": [
+                    "origin_hold_id"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "credit_holds_status_expires_at_index",
+                "columns": [
+                    "status",
+                    "expires_at"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "primary",
+                "columns": [
+                    "id"
+                ],
+                "unique": true,
+                "primary": true
+            }
+        ],
+        "foreign_keys": []
+    },
+    "credit_resets": {
+        "columns": [
+            {
+                "name": "creditable_type",
+                "type": "varchar",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "creditable_id",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "bucket",
+                "type": "varchar",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "period",
+                "type": "varchar",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "reset_to",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "credit_id",
+                "type": "integer",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "created_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            }
+        ],
+        "indexes": [
+            {
+                "name": "credit_resets_creditable_type_creditable_id_index",
+                "columns": [
+                    "creditable_type",
+                    "creditable_id"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "sqlite_autoindex_credit_resets_1",
+                "columns": [
+                    "creditable_type",
+                    "creditable_id",
+                    "bucket",
+                    "period"
+                ],
+                "unique": true,
+                "primary": true
+            }
+        ],
+        "foreign_keys": []
+    }
+}

@@ -1,0 +1,415 @@
+{
+    "format": [
+        {
+            "amount": 150,
+            "scale": null,
+            "rounding": null,
+            "stored_scale": 2,
+            "formatted": "1.50"
+        },
+        {
+            "amount": 150,
+            "scale": 0,
+            "rounding": null,
+            "stored_scale": 2,
+            "formatted": "2"
+        },
+        {
+            "amount": 150,
+            "scale": 1,
+            "rounding": null,
+            "stored_scale": 2,
+            "formatted": "1.5"
+        },
+        {
+            "amount": -150,
+            "scale": 0,
+            "rounding": null,
+            "stored_scale": 2,
+            "formatted": "-2"
+        },
+        {
+            "amount": 125,
+            "scale": 1,
+            "rounding": null,
+            "stored_scale": 2,
+            "formatted": "1.3"
+        },
+        {
+            "amount": -125,
+            "scale": 1,
+            "rounding": null,
+            "stored_scale": 2,
+            "formatted": "-1.3"
+        },
+        {
+            "amount": 135,
+            "scale": 1,
+            "rounding": "half_even",
+            "stored_scale": 2,
+            "formatted": "1.4"
+        },
+        {
+            "amount": 125,
+            "scale": 1,
+            "rounding": "half_even",
+            "stored_scale": 2,
+            "formatted": "1.2"
+        },
+        {
+            "amount": 125,
+            "scale": 1,
+            "rounding": "half_odd",
+            "stored_scale": 2,
+            "formatted": "1.3"
+        },
+        {
+            "amount": 125,
+            "scale": 1,
+            "rounding": "half_towards_zero",
+            "stored_scale": 2,
+            "formatted": "1.2"
+        },
+        {
+            "amount": -125,
+            "scale": 1,
+            "rounding": "half_towards_zero",
+            "stored_scale": 2,
+            "formatted": "-1.2"
+        },
+        {
+            "amount": 121,
+            "scale": 1,
+            "rounding": "away_from_zero",
+            "stored_scale": 2,
+            "formatted": "1.3"
+        },
+        {
+            "amount": -121,
+            "scale": 1,
+            "rounding": "away_from_zero",
+            "stored_scale": 2,
+            "formatted": "-1.3"
+        },
+        {
+            "amount": 129,
+            "scale": 1,
+            "rounding": "towards_zero",
+            "stored_scale": 2,
+            "formatted": "1.2"
+        },
+        {
+            "amount": -129,
+            "scale": 1,
+            "rounding": "towards_zero",
+            "stored_scale": 2,
+            "formatted": "-1.2"
+        },
+        {
+            "amount": 121,
+            "scale": 1,
+            "rounding": "positive_infinity",
+            "stored_scale": 2,
+            "formatted": "1.3"
+        },
+        {
+            "amount": -121,
+            "scale": 1,
+            "rounding": "positive_infinity",
+            "stored_scale": 2,
+            "formatted": "-1.2"
+        },
+        {
+            "amount": 129,
+            "scale": 1,
+            "rounding": "negative_infinity",
+            "stored_scale": 2,
+            "formatted": "1.2"
+        },
+        {
+            "amount": -129,
+            "scale": 1,
+            "rounding": "negative_infinity",
+            "stored_scale": 2,
+            "formatted": "-1.3"
+        },
+        {
+            "amount": 7,
+            "scale": 3,
+            "rounding": null,
+            "stored_scale": 0,
+            "formatted": "7.000"
+        },
+        {
+            "amount": -7,
+            "scale": 2,
+            "rounding": null,
+            "stored_scale": 0,
+            "formatted": "-7.00"
+        },
+        {
+            "amount": 5,
+            "scale": null,
+            "rounding": null,
+            "stored_scale": 3,
+            "formatted": "0.005"
+        },
+        {
+            "amount": -5,
+            "scale": null,
+            "rounding": null,
+            "stored_scale": 3,
+            "formatted": "-0.005"
+        },
+        {
+            "amount": 0,
+            "scale": 4,
+            "rounding": null,
+            "stored_scale": 2,
+            "formatted": "0.0000"
+        },
+        {
+            "amount": 9223372036854775807,
+            "scale": 6,
+            "rounding": null,
+            "stored_scale": 0,
+            "formatted": "9223372036854775807.000000"
+        },
+        {
+            "amount": -9223372036854775808,
+            "scale": 6,
+            "rounding": null,
+            "stored_scale": 0,
+            "formatted": "-9223372036854775808.000000"
+        },
+        {
+            "amount": 9223372036854775807,
+            "scale": 0,
+            "rounding": null,
+            "stored_scale": 18,
+            "formatted": "9"
+        },
+        {
+            "amount": -9223372036854775808,
+            "scale": 2,
+            "rounding": "half_even",
+            "stored_scale": 18,
+            "formatted": "-9.22"
+        },
+        {
+            "amount": 9223372036854775807,
+            "scale": null,
+            "rounding": null,
+            "stored_scale": 18,
+            "formatted": "9.223372036854775807"
+        },
+        {
+            "amount": 999,
+            "scale": -3,
+            "rounding": null,
+            "stored_scale": 2,
+            "formatted": "10"
+        },
+        {
+            "amount": 1000000000000000000,
+            "scale": 0,
+            "rounding": null,
+            "stored_scale": 18,
+            "formatted": "1"
+        },
+        {
+            "amount": 500000000000000000,
+            "scale": 0,
+            "rounding": "half_even",
+            "stored_scale": 18,
+            "formatted": "0"
+        },
+        {
+            "amount": 1500000000000000000,
+            "scale": 0,
+            "rounding": "half_even",
+            "stored_scale": 18,
+            "formatted": "2"
+        },
+        {
+            "amount": -2500000000000000000,
+            "scale": 0,
+            "rounding": "half_even",
+            "stored_scale": 18,
+            "formatted": "-2"
+        }
+    ],
+    "periods": [
+        {
+            "at": "2026-11-09T10:00:00Z",
+            "keys": {
+                "daily": "2026-11-09",
+                "weekly": "2026-W46",
+                "monthly": "2026-11",
+                "yearly": "2026"
+            }
+        },
+        {
+            "at": "2026-12-28T00:00:00Z",
+            "keys": {
+                "daily": "2026-12-28",
+                "weekly": "2026-W53",
+                "monthly": "2026-12",
+                "yearly": "2026"
+            }
+        },
+        {
+            "at": "2027-01-03T23:59:59Z",
+            "keys": {
+                "daily": "2027-01-03",
+                "weekly": "2026-W53",
+                "monthly": "2027-01",
+                "yearly": "2027"
+            }
+        },
+        {
+            "at": "2020-12-31T12:00:00Z",
+            "keys": {
+                "daily": "2020-12-31",
+                "weekly": "2020-W53",
+                "monthly": "2020-12",
+                "yearly": "2020"
+            }
+        },
+        {
+            "at": "2021-01-03T12:00:00Z",
+            "keys": {
+                "daily": "2021-01-03",
+                "weekly": "2020-W53",
+                "monthly": "2021-01",
+                "yearly": "2021"
+            }
+        },
+        {
+            "at": "2024-02-29T23:30:00Z",
+            "keys": {
+                "daily": "2024-02-29",
+                "weekly": "2024-W09",
+                "monthly": "2024-02",
+                "yearly": "2024"
+            }
+        },
+        {
+            "at": "2026-01-01T00:00:00Z",
+            "keys": {
+                "daily": "2026-01-01",
+                "weekly": "2026-W01",
+                "monthly": "2026-01",
+                "yearly": "2026"
+            }
+        }
+    ],
+    "period_keys": [
+        {
+            "key": "  2026-11  ",
+            "outcome": {
+                "ok": "2026-11"
+            }
+        },
+        {
+            "key": "promo-week",
+            "outcome": {
+                "ok": "promo-week"
+            }
+        },
+        {
+            "key": "",
+            "outcome": {
+                "error": "InvalidArgumentException",
+                "message": "A reset period key must be 1 to 64 characters, [] given."
+            }
+        },
+        {
+            "key": "   ",
+            "outcome": {
+                "error": "InvalidArgumentException",
+                "message": "A reset period key must be 1 to 64 characters, [] given."
+            }
+        },
+        {
+            "key": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+            "outcome": {
+                "ok": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+            }
+        },
+        {
+            "key": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+            "outcome": {
+                "error": "InvalidArgumentException",
+                "message": "A reset period key must be 1 to 64 characters, [kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk] given."
+            }
+        },
+        {
+            "key": "žžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžž",
+            "outcome": {
+                "ok": "žžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžž"
+            }
+        },
+        {
+            "key": "žžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžž",
+            "outcome": {
+                "error": "InvalidArgumentException",
+                "message": "A reset period key must be 1 to 64 characters, [žžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžž] given."
+            }
+        }
+    ],
+    "bounds": {
+        "balance_after": {
+            "error": "AmountOverflow",
+            "message": "The credits balance of bucket [default] would be [9223372036854775808] after this change, which does not fit a 64-bit integer; nothing was written."
+        },
+        "balance_after_low": {
+            "error": "AmountOverflow",
+            "message": "The credits balance of bucket [promo] would be [-9223372036854775809] after this change, which does not fit a 64-bit integer; nothing was written."
+        },
+        "balance_after_fits": {
+            "ok": 9223372036854775806
+        },
+        "available": {
+            "error": "AmountOverflow",
+            "message": "The available credits of bucket [default] are [-9223372036854775809], which does not fit a 64-bit integer."
+        },
+        "delta": {
+            "error": "AmountOverflow",
+            "message": "Setting the credits balance of bucket [default] to [9223372036854775807] needs a change of [9223372036854775808], which does not fit a 64-bit integer; nothing was written."
+        },
+        "delta_low": {
+            "error": "AmountOverflow",
+            "message": "Setting the credits balance of bucket [promo] to [-9223372036854775808] needs a change of [-9223372036854775809], which does not fit a 64-bit integer; nothing was written."
+        },
+        "balance_refused": "The credits balance of bucket [default] does not fit a 64-bit integer.",
+        "balance": {
+            "error": "AmountOverflow",
+            "message": "The credits balance of bucket [default] is [9223372036854775808], which does not fit a 64-bit integer."
+        },
+        "balance_negative": {
+            "error": "AmountOverflow",
+            "message": "The credits balance of bucket [promo] is [-9223372036854775809], which does not fit a 64-bit integer."
+        },
+        "total_refused": "The credits total across every bucket does not fit a 64-bit integer.",
+        "total": {
+            "error": "AmountOverflow",
+            "message": "The credits total across every bucket is [18446744073709551614], which does not fit a 64-bit integer."
+        },
+        "total_buckets": {
+            "error": "AmountOverflow",
+            "message": "The credits total across buckets [default, promo] is [18446744073709551614], which does not fit a 64-bit integer."
+        },
+        "total_buckets_refused": "The credits total across buckets [default, promo] does not fit a 64-bit integer."
+    },
+    "insufficient": {
+        "plain": "Insufficient credits: tried to deduct 150 but only 100 are available.",
+        "above_minimum": "Insufficient credits: tried to deduct 150 but only 80 can be spent above the minimum balance of 20.",
+        "negative_minimum": "Insufficient credits: tried to deduct 150 but only 150 can be spent above the minimum balance of -50.",
+        "within_parent": "Insufficient credits in the budget of [budget#1]: tried to deduct 150 but only 80 are available there.",
+        "ceiling": "Insufficient credits in the budget of [budget#1]: tried to deduct 150 but only 100 are available there.",
+        "ceiling_self": "Insufficient credits in the budget of [user#1]: tried to deduct 150 but only 100 are available there.",
+        "not_parent": "Insufficient credits: tried to deduct 150 but only 100 are available.",
+        "min_int": "Insufficient credits: tried to deduct 9223372036854775808 but only -18446744073709551615 can be spent above the minimum balance of 9223372036854775807."
+    }
+}

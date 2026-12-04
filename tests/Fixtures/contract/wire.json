@@ -1,0 +1,1343 @@
+{
+    "steps": [
+        {
+            "step": "grant",
+            "ok": 1
+        },
+        {
+            "step": "grant promo",
+            "ok": 2
+        },
+        {
+            "step": "deduct",
+            "ok": 3
+        },
+        {
+            "step": "deduct too much",
+            "error": "InsufficientCreditsException",
+            "message": "Insufficient credits: tried to deduct 1000 but only 70 are available."
+        },
+        {
+            "step": "deduct negative",
+            "error": "InvalidArgumentException",
+            "message": "deduct() takes a non-negative amount, -5 given; use modify() for a signed change."
+        },
+        {
+            "step": "add negative",
+            "error": "InvalidArgumentException",
+            "message": "add() takes a non-negative amount, -5 given; use modify() for a signed change."
+        },
+        {
+            "step": "modify zero",
+            "ok": 4
+        },
+        {
+            "step": "overdraft",
+            "ok": 5
+        },
+        {
+            "step": "set to",
+            "ok": 6
+        },
+        {
+            "step": "set to again",
+            "ok": null
+        },
+        {
+            "step": "balance",
+            "ok": 200
+        },
+        {
+            "step": "balance promo",
+            "ok": 50
+        },
+        {
+            "step": "total",
+            "ok": 250
+        },
+        {
+            "step": "total of",
+            "ok": 50
+        },
+        {
+            "step": "total of none",
+            "ok": 0
+        },
+        {
+            "step": "lin balance",
+            "ok": -25
+        },
+        {
+            "step": "has",
+            "ok": [
+                true,
+                false
+            ]
+        },
+        {
+            "step": "display",
+            "ok": "200.00"
+        },
+        {
+            "step": "hold",
+            "ok": 1
+        },
+        {
+            "step": "held",
+            "ok": [
+                40,
+                160,
+                true,
+                false
+            ]
+        },
+        {
+            "step": "deduct over available",
+            "error": "InsufficientCreditsException",
+            "message": "Insufficient credits: tried to deduct 161 but only 160 are available."
+        },
+        {
+            "step": "hold too much",
+            "error": "InsufficientCreditsException",
+            "message": "Insufficient credits: tried to deduct 161 but only 160 are available."
+        },
+        {
+            "step": "hold zero",
+            "error": "InvalidArgumentException",
+            "message": "A hold takes a positive amount, 0 given."
+        },
+        {
+            "step": "hold in the past",
+            "error": "InvalidArgumentException",
+            "message": "A hold must expire in the future, 2026-11-09T09:59:00+00:00 given."
+        },
+        {
+            "step": "capture foreign",
+            "error": "ForeignCreditHoldException",
+            "message": "The credit hold [1] belongs to another owner."
+        },
+        {
+            "step": "capture too much",
+            "error": "InvalidArgumentException",
+            "message": "A capture takes 1 to 40 of hold [1], 41 given; release() frees a hold without a capture, and allowOverdraft captures more than was held."
+        },
+        {
+            "step": "capture",
+            "ok": 7
+        },
+        {
+            "step": "capture again",
+            "error": "CreditHoldNotActiveException",
+            "message": "The credit hold [1] can no longer be captured or released: it is captured."
+        },
+        {
+            "step": "release captured",
+            "error": "CreditHoldNotActiveException",
+            "message": "The credit hold [1] can no longer be captured or released: it is captured."
+        },
+        {
+            "step": "hold second",
+            "ok": 2
+        },
+        {
+            "step": "release",
+            "ok": 2
+        },
+        {
+            "step": "hold expiring",
+            "ok": 3
+        },
+        {
+            "step": "hold overdrawn",
+            "ok": 4
+        },
+        {
+            "step": "capture over hold",
+            "ok": 8
+        },
+        {
+            "step": "expire holds",
+            "ok": 1
+        },
+        {
+            "step": "expire holds again",
+            "ok": 0
+        },
+        {
+            "step": "reset",
+            "ok": {
+                "reset": true,
+                "period": "2026-11",
+                "credit": 9
+            }
+        },
+        {
+            "step": "reset again",
+            "ok": {
+                "reset": false,
+                "period": "2026-11",
+                "credit": null
+            }
+        },
+        {
+            "step": "reset key",
+            "ok": {
+                "reset": true,
+                "period": "promo-week",
+                "credit": 10
+            }
+        },
+        {
+            "step": "reset bad key",
+            "error": "InvalidArgumentException",
+            "message": "A reset period key must be 1 to 64 characters, [] given."
+        },
+        {
+            "step": "money add",
+            "ok": 11
+        },
+        {
+            "step": "money mismatch",
+            "error": "CurrencyMismatch",
+            "message": "Cannot combine [USD] (exponent 2) with [EUR] (exponent 2); convert explicitly first."
+        },
+        {
+            "step": "money plain bucket",
+            "error": "BucketNotDenominatedException",
+            "message": "The credits bucket [default] is not denominated in a currency; map it in credits.currencies to use money amounts."
+        },
+        {
+            "step": "money points",
+            "ok": 12
+        },
+        {
+            "step": "money balance",
+            "ok": "1050"
+        },
+        {
+            "step": "money display",
+            "ok": [
+                "10.50",
+                "11",
+                "7.00"
+            ]
+        },
+        {
+            "step": "money format en",
+            "ok": "€10.50"
+        },
+        {
+            "step": "money format sk",
+            "ok": "10,50 €"
+        },
+        {
+            "step": "currency",
+            "ok": [
+                "EUR",
+                "PTS",
+                null
+            ]
+        },
+        {
+            "step": "chain debit",
+            "ok": 17
+        },
+        {
+            "step": "within",
+            "ok": {
+                "available": 50,
+                "limited_by": {
+                    "type": "budget",
+                    "id": 3
+                },
+                "levels": 3,
+                "limited_by_ceiling": false
+            }
+        },
+        {
+            "step": "blocked by self",
+            "error": "InsufficientCreditsException",
+            "message": "Insufficient credits: tried to deduct 60 but only 50 are available."
+        },
+        {
+            "step": "grant person",
+            "ok": 20
+        },
+        {
+            "step": "blocked by team",
+            "error": "InsufficientCreditsException",
+            "message": "Insufficient credits in the budget of [budget#2]: tried to deduct 400 but only 250 are available there."
+        },
+        {
+            "step": "within after grant",
+            "ok": {
+                "available": 250,
+                "limited_by": {
+                    "type": "budget",
+                    "id": 2
+                },
+                "levels": 3,
+                "limited_by_ceiling": false
+            }
+        },
+        {
+            "step": "chain hold",
+            "ok": 5
+        },
+        {
+            "step": "capture linked",
+            "error": "LinkedCreditHoldException",
+            "message": "The credit hold [7] is the parent level of hold [5]; capture or release that one."
+        },
+        {
+            "step": "chain capture",
+            "ok": 21
+        },
+        {
+            "step": "ceiling blocks",
+            "error": "InsufficientCreditsException",
+            "message": "Insufficient credits in the budget of [budget#4]: tried to deduct 20 but only 10 are available there."
+        },
+        {
+            "step": "within ceiling",
+            "ok": {
+                "available": 10,
+                "limited_by": {
+                    "type": "budget",
+                    "id": 4
+                },
+                "levels": 4,
+                "limited_by_ceiling": true
+            }
+        },
+        {
+            "step": "ceiling debit",
+            "ok": 24
+        },
+        {
+            "step": "chain set lower",
+            "ok": 28
+        },
+        {
+            "step": "chain reset",
+            "ok": {
+                "reset": true,
+                "period": "2026-Q4",
+                "credit": 31
+            }
+        },
+        {
+            "step": "levels",
+            "ok": [
+                [
+                    800,
+                    0
+                ],
+                [
+                    50,
+                    0
+                ],
+                [
+                    900,
+                    0
+                ],
+                [
+                    5,
+                    0
+                ]
+            ]
+        }
+    ],
+    "credits": [
+        {
+            "id": 1,
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "bucket": "default",
+            "amount": 100,
+            "description": "Welcome",
+            "meta": {
+                "source": "signup"
+            },
+            "created_at": "2026-11-09T10:00:00Z"
+        },
+        {
+            "id": 2,
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "bucket": "promo",
+            "amount": 50,
+            "description": null,
+            "meta": null,
+            "created_at": "2026-11-09T10:00:00Z"
+        },
+        {
+            "id": 3,
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "bucket": "default",
+            "amount": -30,
+            "description": "Report",
+            "meta": null,
+            "created_at": "2026-11-09T10:00:00Z"
+        },
+        {
+            "id": 4,
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "bucket": "default",
+            "amount": 0,
+            "description": null,
+            "meta": null,
+            "created_at": "2026-11-09T10:00:00Z"
+        },
+        {
+            "id": 5,
+            "creditable": {
+                "type": "user",
+                "id": 2
+            },
+            "bucket": "default",
+            "amount": -25,
+            "description": null,
+            "meta": null,
+            "created_at": "2026-11-09T10:00:00Z"
+        },
+        {
+            "id": 6,
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "bucket": "default",
+            "amount": 130,
+            "description": "Top up",
+            "meta": null,
+            "created_at": "2026-11-09T10:00:00Z"
+        },
+        {
+            "id": 7,
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "bucket": "default",
+            "amount": -25,
+            "description": "Order 7 shipped",
+            "meta": {
+                "order": 7
+            },
+            "created_at": "2026-11-09T10:00:00Z"
+        },
+        {
+            "id": 8,
+            "creditable": {
+                "type": "user",
+                "id": 2
+            },
+            "bucket": "default",
+            "amount": -20,
+            "description": null,
+            "meta": null,
+            "created_at": "2026-11-09T10:00:00Z"
+        },
+        {
+            "id": 9,
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "bucket": "default",
+            "amount": 325,
+            "description": null,
+            "meta": {
+                "reset_period": "2026-11"
+            },
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 10,
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "bucket": "promo",
+            "amount": -50,
+            "description": "Promo over",
+            "meta": {
+                "reset_period": "promo-week"
+            },
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 11,
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "bucket": "store_credit",
+            "amount": 1050,
+            "description": "Refund",
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 12,
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "bucket": "points",
+            "amount": 7,
+            "description": null,
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 13,
+            "creditable": {
+                "type": "budget",
+                "id": 1
+            },
+            "bucket": "default",
+            "amount": 1000,
+            "description": null,
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 14,
+            "creditable": {
+                "type": "budget",
+                "id": 2
+            },
+            "bucket": "default",
+            "amount": 300,
+            "description": null,
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 15,
+            "creditable": {
+                "type": "budget",
+                "id": 3
+            },
+            "bucket": "default",
+            "amount": 100,
+            "description": null,
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 16,
+            "creditable": {
+                "type": "budget",
+                "id": 4
+            },
+            "bucket": "default",
+            "amount": 10,
+            "description": null,
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 17,
+            "creditable": {
+                "type": "budget",
+                "id": 3
+            },
+            "bucket": "default",
+            "amount": -50,
+            "description": "Lunch",
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 18,
+            "creditable": {
+                "type": "budget",
+                "id": 2
+            },
+            "bucket": "default",
+            "amount": -50,
+            "description": "Lunch",
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 19,
+            "creditable": {
+                "type": "budget",
+                "id": 1
+            },
+            "bucket": "default",
+            "amount": -50,
+            "description": "Lunch",
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 20,
+            "creditable": {
+                "type": "budget",
+                "id": 3
+            },
+            "bucket": "default",
+            "amount": 1000,
+            "description": null,
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 21,
+            "creditable": {
+                "type": "budget",
+                "id": 3
+            },
+            "bucket": "default",
+            "amount": -15,
+            "description": "Taxi",
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 22,
+            "creditable": {
+                "type": "budget",
+                "id": 1
+            },
+            "bucket": "default",
+            "amount": -15,
+            "description": "Taxi",
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 23,
+            "creditable": {
+                "type": "budget",
+                "id": 2
+            },
+            "bucket": "default",
+            "amount": -15,
+            "description": "Taxi",
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 24,
+            "creditable": {
+                "type": "budget",
+                "id": 3
+            },
+            "bucket": "default",
+            "amount": -5,
+            "description": null,
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 25,
+            "creditable": {
+                "type": "budget",
+                "id": 2
+            },
+            "bucket": "default",
+            "amount": -5,
+            "description": null,
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 26,
+            "creditable": {
+                "type": "budget",
+                "id": 1
+            },
+            "bucket": "default",
+            "amount": -5,
+            "description": null,
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 27,
+            "creditable": {
+                "type": "budget",
+                "id": 4
+            },
+            "bucket": "default",
+            "amount": -5,
+            "description": null,
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 28,
+            "creditable": {
+                "type": "budget",
+                "id": 3
+            },
+            "bucket": "default",
+            "amount": -130,
+            "description": null,
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 29,
+            "creditable": {
+                "type": "budget",
+                "id": 2
+            },
+            "bucket": "default",
+            "amount": -130,
+            "description": null,
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 30,
+            "creditable": {
+                "type": "budget",
+                "id": 1
+            },
+            "bucket": "default",
+            "amount": -130,
+            "description": null,
+            "meta": null,
+            "created_at": "2026-11-09T10:02:00Z"
+        },
+        {
+            "id": 31,
+            "creditable": {
+                "type": "budget",
+                "id": 2
+            },
+            "bucket": "default",
+            "amount": -50,
+            "description": null,
+            "meta": {
+                "reset_period": "2026-Q4"
+            },
+            "created_at": "2026-11-09T10:02:00Z"
+        }
+    ],
+    "holds": [
+        {
+            "id": 1,
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "bucket": "default",
+            "amount": 40,
+            "status": "captured",
+            "captured_amount": 25,
+            "credit_id": 7,
+            "description": "Order 7",
+            "meta": {
+                "order": 7
+            },
+            "expires_at": "2026-11-09T11:00:00Z",
+            "resolved_at": "2026-11-09T10:00:00Z",
+            "origin_hold_id": null,
+            "chain_depth": 0
+        },
+        {
+            "id": 2,
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "bucket": "promo",
+            "amount": 10,
+            "status": "released",
+            "captured_amount": null,
+            "credit_id": null,
+            "description": null,
+            "meta": null,
+            "expires_at": null,
+            "resolved_at": "2026-11-09T10:00:00Z",
+            "origin_hold_id": null,
+            "chain_depth": 0
+        },
+        {
+            "id": 3,
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "bucket": "default",
+            "amount": 5,
+            "status": "expired",
+            "captured_amount": null,
+            "credit_id": null,
+            "description": null,
+            "meta": null,
+            "expires_at": "2026-11-09T10:01:00Z",
+            "resolved_at": "2026-11-09T10:02:00Z",
+            "origin_hold_id": null,
+            "chain_depth": 0
+        },
+        {
+            "id": 4,
+            "creditable": {
+                "type": "user",
+                "id": 2
+            },
+            "bucket": "default",
+            "amount": 15,
+            "status": "captured",
+            "captured_amount": 20,
+            "credit_id": 8,
+            "description": null,
+            "meta": null,
+            "expires_at": null,
+            "resolved_at": "2026-11-09T10:00:00Z",
+            "origin_hold_id": null,
+            "chain_depth": 0
+        },
+        {
+            "id": 5,
+            "creditable": {
+                "type": "budget",
+                "id": 3
+            },
+            "bucket": "default",
+            "amount": 20,
+            "status": "captured",
+            "captured_amount": 15,
+            "credit_id": 21,
+            "description": "Taxi",
+            "meta": null,
+            "expires_at": null,
+            "resolved_at": "2026-11-09T10:02:00Z",
+            "origin_hold_id": null,
+            "chain_depth": 0
+        },
+        {
+            "id": 6,
+            "creditable": {
+                "type": "budget",
+                "id": 2
+            },
+            "bucket": "default",
+            "amount": 20,
+            "status": "captured",
+            "captured_amount": 15,
+            "credit_id": 23,
+            "description": "Taxi",
+            "meta": null,
+            "expires_at": null,
+            "resolved_at": "2026-11-09T10:02:00Z",
+            "origin_hold_id": 5,
+            "chain_depth": 1
+        },
+        {
+            "id": 7,
+            "creditable": {
+                "type": "budget",
+                "id": 1
+            },
+            "bucket": "default",
+            "amount": 20,
+            "status": "captured",
+            "captured_amount": 15,
+            "credit_id": 22,
+            "description": "Taxi",
+            "meta": null,
+            "expires_at": null,
+            "resolved_at": "2026-11-09T10:02:00Z",
+            "origin_hold_id": 5,
+            "chain_depth": 2
+        }
+    ],
+    "resets": [
+        {
+            "creditable": {
+                "type": "budget",
+                "id": 2
+            },
+            "bucket": "default",
+            "period": "2026-Q4",
+            "reset_to": 50,
+            "credit_id": 31
+        },
+        {
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "bucket": "default",
+            "period": "2026-11",
+            "reset_to": 500,
+            "credit_id": 9
+        },
+        {
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "bucket": "promo",
+            "period": "promo-week",
+            "reset_to": 0,
+            "credit_id": 10
+        }
+    ],
+    "locks": [
+        {
+            "creditable": {
+                "type": "budget",
+                "id": 1
+            },
+            "version": 8
+        },
+        {
+            "creditable": {
+                "type": "budget",
+                "id": 2
+            },
+            "version": 11
+        },
+        {
+            "creditable": {
+                "type": "budget",
+                "id": 3
+            },
+            "version": 9
+        },
+        {
+            "creditable": {
+                "type": "budget",
+                "id": 4
+            },
+            "version": 2
+        },
+        {
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "version": 23
+        },
+        {
+            "creditable": {
+                "type": "user",
+                "id": 2
+            },
+            "version": 4
+        }
+    ],
+    "events": [
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "credit": 1,
+            "balance": 100
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "credit": 2,
+            "balance": 50
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "credit": 3,
+            "balance": 70
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "credit": 4,
+            "balance": 70
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "user",
+                "id": 2
+            },
+            "credit": 5,
+            "balance": -25
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "credit": 6,
+            "balance": 200
+        },
+        {
+            "event": "CreditsHeld",
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "hold": 1,
+            "available": 160
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "credit": 7,
+            "balance": 175
+        },
+        {
+            "event": "CreditHoldCaptured",
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "hold": 1,
+            "credit": 7,
+            "released": 15
+        },
+        {
+            "event": "CreditsHeld",
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "hold": 2,
+            "available": 40
+        },
+        {
+            "event": "CreditHoldReleased",
+            "hold": 2
+        },
+        {
+            "event": "CreditsHeld",
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "hold": 3,
+            "available": 170
+        },
+        {
+            "event": "CreditsHeld",
+            "creditable": {
+                "type": "user",
+                "id": 2
+            },
+            "hold": 4,
+            "available": -40
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "user",
+                "id": 2
+            },
+            "credit": 8,
+            "balance": -45
+        },
+        {
+            "event": "CreditHoldCaptured",
+            "creditable": {
+                "type": "user",
+                "id": 2
+            },
+            "hold": 4,
+            "credit": 8,
+            "released": 0
+        },
+        {
+            "event": "CreditHoldExpired",
+            "hold": 3
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "credit": 9,
+            "balance": 500
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "credit": 10,
+            "balance": 0
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "credit": 11,
+            "balance": 1050
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "user",
+                "id": 1
+            },
+            "credit": 12,
+            "balance": 7
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "budget",
+                "id": 1
+            },
+            "credit": 13,
+            "balance": 1000
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "budget",
+                "id": 2
+            },
+            "credit": 14,
+            "balance": 300
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "budget",
+                "id": 3
+            },
+            "credit": 15,
+            "balance": 100
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "budget",
+                "id": 4
+            },
+            "credit": 16,
+            "balance": 10
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "budget",
+                "id": 3
+            },
+            "credit": 17,
+            "balance": 50
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "budget",
+                "id": 2
+            },
+            "credit": 18,
+            "balance": 250
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "budget",
+                "id": 1
+            },
+            "credit": 19,
+            "balance": 950
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "budget",
+                "id": 3
+            },
+            "credit": 20,
+            "balance": 1050
+        },
+        {
+            "event": "CreditsHeld",
+            "creditable": {
+                "type": "budget",
+                "id": 3
+            },
+            "hold": 5,
+            "available": 1030
+        },
+        {
+            "event": "CreditsHeld",
+            "creditable": {
+                "type": "budget",
+                "id": 2
+            },
+            "hold": 6,
+            "available": 230
+        },
+        {
+            "event": "CreditsHeld",
+            "creditable": {
+                "type": "budget",
+                "id": 1
+            },
+            "hold": 7,
+            "available": 930
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "budget",
+                "id": 3
+            },
+            "credit": 21,
+            "balance": 1035
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "budget",
+                "id": 1
+            },
+            "credit": 22,
+            "balance": 935
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "budget",
+                "id": 2
+            },
+            "credit": 23,
+            "balance": 235
+        },
+        {
+            "event": "CreditHoldCaptured",
+            "creditable": {
+                "type": "budget",
+                "id": 3
+            },
+            "hold": 5,
+            "credit": 21,
+            "released": 5
+        },
+        {
+            "event": "CreditHoldCaptured",
+            "creditable": {
+                "type": "budget",
+                "id": 1
+            },
+            "hold": 7,
+            "credit": 22,
+            "released": 5
+        },
+        {
+            "event": "CreditHoldCaptured",
+            "creditable": {
+                "type": "budget",
+                "id": 2
+            },
+            "hold": 6,
+            "credit": 23,
+            "released": 5
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "budget",
+                "id": 3
+            },
+            "credit": 24,
+            "balance": 1030
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "budget",
+                "id": 2
+            },
+            "credit": 25,
+            "balance": 230
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "budget",
+                "id": 1
+            },
+            "credit": 26,
+            "balance": 930
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "budget",
+                "id": 4
+            },
+            "credit": 27,
+            "balance": 5
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "budget",
+                "id": 3
+            },
+            "credit": 28,
+            "balance": 900
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "budget",
+                "id": 2
+            },
+            "credit": 29,
+            "balance": 100
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "budget",
+                "id": 1
+            },
+            "credit": 30,
+            "balance": 800
+        },
+        {
+            "event": "CreditsModified",
+            "creditable": {
+                "type": "budget",
+                "id": 2
+            },
+            "credit": 31,
+            "balance": 50
+        }
+    ]
+}
