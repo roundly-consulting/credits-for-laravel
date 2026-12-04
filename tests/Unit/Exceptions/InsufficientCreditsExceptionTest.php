@@ -63,3 +63,11 @@ it('shows the floor in slovak too', function (): void {
     expect($exception->getMessage())
         ->toBe('Nedostatočný zostatok kreditov: pokus o odpočítanie 60, nad minimálnym zostatkom 50 je však možné minúť iba 50.');
 });
+
+it('names the exact amount of a debit of the smallest int', function (): void {
+    $user = User::query()->create(['name' => 'Ada']);
+
+    // abs(PHP_INT_MIN) is a float: the message showed 9.2233720368548E+18.
+    expect(fn (): mixed => Credits::for($user)->modify(PHP_INT_MIN))
+        ->toThrow(InsufficientCreditsException::class, 'Insufficient credits: tried to deduct 9223372036854775808 but only 0 are available.');
+});

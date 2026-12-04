@@ -31,19 +31,28 @@ final class InsufficientCreditsException extends CreditsException
         parent::__construct(match (true) {
             $this->blockedByParent() || $this->blockedByCeiling() => (string) trans('credits::messages.insufficient_within_parent', [
                 'owner' => CreditParents::identity($creditable),
-                'requested' => abs($requested),
+                'requested' => self::magnitude($requested),
                 'available' => Int64::subtract($available, $minimum),
             ]),
             $minimum === 0 => (string) trans('credits::messages.insufficient', [
-                'requested' => abs($requested),
+                'requested' => self::magnitude($requested),
                 'available' => $available,
             ]),
             default => (string) trans('credits::messages.insufficient_above_minimum', [
-                'requested' => abs($requested),
+                'requested' => self::magnitude($requested),
                 'spendable' => Int64::subtract($available, $minimum),
                 'minimum' => $minimum,
             ]),
         });
+    }
+
+    /**
+     * The exact size of the requested change: `abs(PHP_INT_MIN)` is a float, which rendered as
+     * `9.2233720368548E+18`.
+     */
+    private static function magnitude(int $requested): string
+    {
+        return ltrim((string) $requested, '-');
     }
 
     /** Whether a credit parent of the owner the call was made on blocked it, not that owner itself. */

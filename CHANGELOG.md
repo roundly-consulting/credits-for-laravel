@@ -4,6 +4,13 @@ All notable changes to `credits-for-laravel` are documented in this file. The fo
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- `InsufficientCreditsException` named a debit of `PHP_INT_MIN` as `9.2233720368548E+18`; it now shows the exact
+  amount.
+
 ## 2.3.0 - 2026-11-16
 
 ### Added
