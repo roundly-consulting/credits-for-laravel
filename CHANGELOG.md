@@ -6,6 +6,8 @@ All notable changes to `credits-for-laravel` are documented in this file. The fo
 
 ## Unreleased
 
+## 2.3.1 - 2026-12-16
+
 ### Fixed
 
 - `InsufficientCreditsException` named a debit of `PHP_INT_MIN` as `9.2233720368548E+18`; it now shows the exact
